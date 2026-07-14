@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: scalp-assistant
+    runtime: python
+    plan: free            # move to `starter` before Stage 4 (paper execution)
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: OWNER_TELEGRAM_ID
+        sync: false
+      - key: TELEGRAM_WEBHOOK_SECRET
+        generateValue: true
+      - key: PYTHON_VERSION
+        value: 3.12.8
